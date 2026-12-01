@@ -1,0 +1,26 @@
+{
+  "name": "remotion_project",
+  "version": "1.0.0",
+  "description": "Speak Green - Phan 3 (Ly giay & Ong hut giay) 9:16 video in Remotion",
+  "main": "src/index.ts",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "preview:fast": "remotion render src/index.ts Phan3Vertical \"../Video thành phẩm/Phan3_Preview_540p.mp4\" --scale=0.5 --crf=28 --concurrency=4",
+    "render": "remotion render src/index.ts Phan3Vertical \"../Video thành phẩm/Phan3_OngHutGiay_LyGiay_9x16.mp4\" --crf=18 --concurrency=2",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/google-fonts": "^4.0.547",
+    "@remotion/media-utils": "^4.0.547",
+    "@remotion/transitions": "^4.0.547",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "remotion": "^4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.14",
+    "typescript": "^6.0.2"
+  }
+}
