@@ -68,20 +68,19 @@ const INTRO_CAPTIONS: CaptionItem[] = [
 ];
 
 const PART3_CAPTIONS_BASE: CaptionItem[] = [
-  // Scene 1 - Bạn 2 (exact timestamps from 1.mp4 minus 2.15s trim)
-  { id: "cap-01", startSec: 1.83, endSec: 3.29, speaker: "b2", text: "Mình thấy bây giờ nhiều quán" },
-  { id: "cap-02", startSec: 3.29, endSec: 4.61, speaker: "b2", text: "đã chuyển sang xài ống hút giấy", highlight: ["ống hút giấy"] },
-  { id: "cap-03", startSec: 4.61, endSec: 5.27, speaker: "b2", text: "và ly giấy", highlight: ["ly giấy"] },
-  { id: "cap-04", startSec: 5.27, endSec: 6.35, speaker: "b2", text: "thay cho đồ nhựa." },
-  { id: "cap-05", startSec: 6.35, endSec: 7.27, speaker: "b2", text: "Như vậy vừa tiện lợi," },
-  { id: "cap-06", startSec: 7.27, endSec: 7.91, speaker: "b2", text: "vừa bảo vệ môi trường", highlight: ["bảo vệ môi trường"] },
-  { id: "cap-07", startSec: 7.91, endSec: 8.83, speaker: "b2", text: "hơn đúng không?" },
+  // Scene 1 - Bạn 2 (exact timestamps synced to c1_dialogue.mp4)
+  { id: "cap-01", startSec: 2.0, endSec: 3.34, speaker: "b2", text: "Mình thấy bây giờ nhiều quán" },
+  { id: "cap-02", startSec: 3.34, endSec: 4.46, speaker: "b2", text: "đã chuyển sang xài cốc giấy", highlight: ["cốc giấy"] },
+  { id: "cap-03", startSec: 4.46, endSec: 5.08, speaker: "b2", text: "và ống hút giấy", highlight: ["ống hút giấy"] },
+  { id: "cap-04", startSec: 5.08, endSec: 5.95, speaker: "b2", text: "thay cho đồ nhựa." },
+  { id: "cap-05", startSec: 6.16, endSec: 7.58, speaker: "b2", text: "Như vậy sẽ bảo vệ môi trường,", highlight: ["bảo vệ môi trường"] },
+  { id: "cap-06", startSec: 7.58, endSec: 8.9, speaker: "b2", text: "và tiết kiệm hơn đúng không?" },
 
-  // Scene 1 - Bạn 3 (Whisper small exact word timestamps)
-  { id: "cap-08", startSec: 8.9, endSec: 11.62, speaker: "b3", text: "Đúng là việc sử dụng chúng có thể giảm tiêu dùng,", highlight: ["giảm tiêu dùng"] },
-  { id: "cap-09", startSec: 11.68, endSec: 14.42, speaker: "b3", text: "nhưng mà các bạn có biết việc sản xuất giấy" },
-  { id: "cap-10", startSec: 14.42, endSec: 16.36, speaker: "b3", text: "vẫn cần đến gỗ, nước", highlight: ["gỗ", "nước"] },
-  { id: "cap-11", startSec: 16.36, endSec: 17.15, speaker: "b3", text: "và năng lượng không?", highlight: ["năng lượng"] },
+  // Scene 1 - Bạn 3 (synced to c1_dialogue.mp4)
+  { id: "cap-08", startSec: 9.4, endSec: 12.15, speaker: "b3", text: "Đúng là việc sử dụng chúng có thể giảm thiểu sử dụng nhựa một lần,", highlight: ["giảm thiểu sử dụng"] },
+  { id: "cap-09", startSec: 12.48, endSec: 14.52, speaker: "b3", text: "thế nhưng bạn có biết là việc sản xuất giấy" },
+  { id: "cap-10", startSec: 14.52, endSec: 16.45, speaker: "b3", text: "vẫn cần đến gỗ, nước", highlight: ["gỗ", "nước"] },
+  { id: "cap-11", startSec: 16.45, endSec: 17.2, speaker: "b3", text: "và năng lượng không?", highlight: ["năng lượng"] },
 
   // Scene 2A - VO Bạn 2 (vo_c2_b2.mp3 starts at 17.75s)
   { id: "cap-12", startSec: 17.75, endSec: 19.65, speaker: "b2", text: "Ống hút giấy có thể bị mềm", highlight: ["bị mềm"] },
@@ -100,16 +99,16 @@ const PART3_CAPTIONS_BASE: CaptionItem[] = [
   { id: "cap-23", startSec: 36.16, endSec: 37.65, speaker: "b3", text: "dùng một lần được sử dụng." },
 
   // Scene 3A - Dialogue (c3_solution_talk.mp4 starts at 38.00s)
-  { id: "cap-24", startSec: 38.0, endSec: 39.56, speaker: "b2", text: "Vậy thì thay thế ly giấy" },
-  { id: "cap-25", startSec: 39.56, endSec: 40.7, speaker: "b2", text: "vẫn chưa phải giải pháp tốt nhất?", highlight: ["giải pháp tốt nhất"] },
-  { id: "cap-26", startSec: 41.04, endSec: 42.8, speaker: "b3", text: "Chính xác! Vì dù làm từ giấy,", highlight: ["Chính xác!"] },
-  { id: "cap-27", startSec: 42.8, endSec: 44.66, speaker: "b3", text: "chúng vẫn là sản phẩm sử dụng một lần.", highlight: ["sử dụng một lần"] },
+  { id: "cap-24", startSec: 38.25, endSec: 39.62, speaker: "b2", text: "Vậy việc thay thế nhựa bằng giấy" },
+  { id: "cap-25", startSec: 39.62, endSec: 40.75, speaker: "b2", text: "vẫn chưa phải giải pháp tốt nhất?", highlight: ["giải pháp tốt nhất"] },
+  { id: "cap-26", startSec: 41.02, endSec: 42.7, speaker: "b3", text: "Chính xác! Bởi vì dù làm từ giấy,", highlight: ["Chính xác!"] },
+  { id: "cap-27", startSec: 42.95, endSec: 44.9, speaker: "b3", text: "chúng vẫn là sản phẩm sử dụng một lần.", highlight: ["sử dụng một lần"] },
   { id: "cap-28", startSec: 45.1, endSec: 47.24, speaker: "b3", text: "Nếu ngày nào cũng sử dụng rồi vứt bỏ chúng," },
-  { id: "cap-29", startSec: 47.42, endSec: 49.58, speaker: "b3", text: "thì vẫn tạo ra rác thải và tiêu tốn tài nguyên.", highlight: ["rác thải", "tiêu tốn tài nguyên"] },
-  { id: "cap-30", startSec: 49.86, endSec: 50.92, speaker: "b2", text: "Vậy khi cần dùng ống hút," },
-  { id: "cap-31", startSec: 51.08, endSec: 52.38, speaker: "b2", text: "ta có thể sử dụng ống hút inox.", highlight: ["ống hút inox"] },
-  { id: "cap-32", startSec: 52.7, endSec: 54.96, speaker: "b3", text: "Còn với ly giấy, ta có thể thay bằng bình nước cá nhân", highlight: ["bình nước cá nhân"] },
-  { id: "cap-33", startSec: 54.96, endSec: 56.05, speaker: "b3", text: "và mang theo nó mỗi ngày." },
+  { id: "cap-29", startSec: 47.5, endSec: 49.75, speaker: "b3", text: "thì vẫn tạo ra rác thải và tiêu tốn tài nguyên.", highlight: ["rác thải", "tiêu tốn tài nguyên"] },
+  { id: "cap-30", startSec: 49.86, endSec: 51.14, speaker: "b2", text: "Vậy khi cần sử dụng ống hút," },
+  { id: "cap-31", startSec: 51.14, endSec: 52.42, speaker: "b2", text: "chúng ta có thể sử dụng ống hút inox.", highlight: ["ống hút inox"] },
+  { id: "cap-32", startSec: 52.7, endSec: 54.96, speaker: "b3", text: "Và với ly giấy, ta có thể thay bằng bình nước cá nhân", highlight: ["bình nước cá nhân"] },
+  { id: "cap-33", startSec: 54.96, endSec: 56.08, speaker: "b3", text: "và mang theo nó mỗi ngày." },
 
   // Scene 3B - VO Bạn 3 (vo_c3_b3.mp3 starts at 56.65s)
   { id: "cap-34", startSec: 56.65, endSec: 58.51, speaker: "b3", text: "Đôi khi cách bảo vệ môi trường tốt nhất" },
@@ -123,10 +122,10 @@ const PART3_CAPTIONS_BASE: CaptionItem[] = [
 ];
 
 const PART2_CAPTIONS_BASE: CaptionItem[] = [
-  // Cảnh 1 - Direct speech (p2_c1_direct.mp4)
-  { id: "p2-cap-01", startSec: 0.05, endSec: 1.98, speaker: "b1", text: "Từ giờ mình sẽ không sử dụng túi nilon nữa" },
-  { id: "p2-cap-02", startSec: 2.0, endSec: 3.26, speaker: "b1", text: "mà chuyển sang dùng túi giấy.", highlight: ["túi giấy"] },
-  { id: "p2-cap-03", startSec: 3.38, endSec: 4.96, speaker: "b1", text: "Vừa đẹp, vừa thân thiện với môi trường!", highlight: ["thân thiện với môi trường"] },
+  // Cảnh 1 - Direct speech (p2_c1_direct_6s.mp4)
+  { id: "p2-cap-01", startSec: 0.35, endSec: 2.36, speaker: "b1", text: "Giờ mình sẽ không sử dụng túi nilon nữa" },
+  { id: "p2-cap-02", startSec: 2.36, endSec: 3.36, speaker: "b1", text: "mà đã chuyển sang dùng túi giấy.", highlight: ["túi giấy"] },
+  { id: "p2-cap-03", startSec: 3.5, endSec: 5.0, speaker: "b1", text: "Vừa đẹp, vừa thân thiện với môi trường!", highlight: ["thân thiện với môi trường"] },
 
   // Cảnh 2 - VO suy nghĩ (p2_vo_c2_ua.mp3 starts at 12.00s)
   { id: "p2-cap-04", startSec: 12.2, endSec: 12.65, speaker: "b1", text: "Ủa?", highlight: ["Ủa?"] },
@@ -247,8 +246,8 @@ const INTRO_SFX: SfxCue[] = [
 
 const PART3_SFX_BASE: SfxCue[] = [
   { id: "sfx-pop-intro", startSec: 0.28, durationSec: 0.72, volume: 0.42, file: "assets/audio/pop.mp3" },
-  { id: "sfx-pop-wood", startSec: 15.35, durationSec: 0.36, volume: 0.45, file: "assets/audio/click-soft.mp3" },
-  { id: "sfx-pop-water", startSec: 16.1, durationSec: 0.36, volume: 0.45, file: "assets/audio/click-soft.mp3" },
+  { id: "sfx-pop-wood", startSec: 15.45, durationSec: 0.36, volume: 0.45, file: "assets/audio/click-soft.mp3" },
+  { id: "sfx-pop-water", startSec: 16.18, durationSec: 0.36, volume: 0.45, file: "assets/audio/click-soft.mp3" },
   { id: "sfx-pop-energy", startSec: 16.55, durationSec: 0.72, volume: 0.42, file: "assets/audio/pop.mp3" },
   { id: "sfx-whoosh-1", startSec: 17.6, durationSec: 0.57, volume: 0.4, file: "assets/audio/whoosh-short.mp3" },
   { id: "sfx-pop-warn", startSec: 21.43, durationSec: 0.72, volume: 0.4, file: "assets/audio/pop.mp3" },

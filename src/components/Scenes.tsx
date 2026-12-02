@@ -1168,7 +1168,7 @@ export const Scene1: React.FC = () => {
 
       {/* Topic Card */}
       <TopicQuestionBadge
-        subject="ỐNG HÚT GIẤY & LY GIẤY"
+        subject="CỐC GIẤY & ỐNG HÚT GIẤY"
         opacity={topicOpacity}
         top={230}
         animStyle={{ transform: `translateY(${topicY}px)` }}
@@ -1205,7 +1205,7 @@ export const Scene1: React.FC = () => {
                     fontSize: 30,
                     fontWeight: 800,
                     boxShadow: "0 10px 24px rgba(0, 0, 0, 0.26)",
-                    ...chipAnim(15.35),
+                    ...chipAnim(15.45),
                   }}
                 >
                   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#A8DF9B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -1228,7 +1228,7 @@ export const Scene1: React.FC = () => {
                     fontSize: 30,
                     fontWeight: 800,
                     boxShadow: "0 10px 24px rgba(0, 0, 0, 0.26)",
-                    ...chipAnim(16.1),
+                    ...chipAnim(16.18),
                   }}
                 >
                   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
