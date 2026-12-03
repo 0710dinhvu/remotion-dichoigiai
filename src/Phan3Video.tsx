@@ -9,12 +9,36 @@ export const Phan3Video: React.FC = () => {
   loadBeVietnamPro();
   const { fps } = useVideoConfig();
 
+  // Intro news theme volume curve (0.00s -> 4.64s, crossfades smoothly into BGM)
+  const introMusicVolume = (frame: number): number => {
+    const t = frame / fps;
+    if (t < 0.08) {
+      return interpolate(t, [0, 0.08], [0, 0.55], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+    }
+    if (t < 0.28) return 0.55;
+    if (t < 0.65) {
+      return interpolate(t, [0.28, 0.65], [0.55, 0.3], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+    }
+    if (t < 3.6) return 0.3;
+    return interpolate(t, [3.6, 4.64], [0.3, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  };
+
   // Speech-aware BGM volume ducking curve (in timeline frames)
   const bgmVolume = (frame: number): number => {
     const t = frame / fps;
-    // Intro fade-in & speech ducking (0 -> 16.40s)
-    if (t < 0.35) {
-      return interpolate(t, [0, 0.35], [0, 0.22], {
+    // Wait for introthoisu.mp3 (0 -> 3.70s), then crossfade into BGM (3.70 -> 4.80s)
+    if (t < 3.7) return 0;
+    if (t < 4.8) {
+      return interpolate(t, [3.7, 4.8], [0, 0.1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       });
@@ -265,6 +289,11 @@ export const Phan3Video: React.FC = () => {
       </Sequence>
       <Sequence from={secToFrames(PART5_OFFSET + 17.05)} durationInFrames={secToFrames(7.15)}>
         <Audio src={staticFile("assets/audio/p5_vo_4_b4.mp3")} volume={1} />
+      </Sequence>
+
+      {/* Intro News Theme Music (0.00s -> 4.64s) */}
+      <Sequence from={0} durationInFrames={secToFrames(4.64)}>
+        <Audio src={staticFile("assets/audio/introthoisu.mp3")} volume={introMusicVolume} />
       </Sequence>
 
       {/* Background Music */}

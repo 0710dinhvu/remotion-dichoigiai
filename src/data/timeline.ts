@@ -239,6 +239,8 @@ const INTRO_SFX: SfxCue[] = [
   { id: "sfx-intro-2", startSec: 5.35, durationSec: 0.36, volume: 0.42, file: "assets/audio/click-soft.mp3" },
   { id: "sfx-intro-3", startSec: 6.32, durationSec: 0.36, volume: 0.42, file: "assets/audio/click-soft.mp3" },
   { id: "sfx-intro-4", startSec: 7.3, durationSec: 0.72, volume: 0.42, file: "assets/audio/pop.mp3" },
+  { id: "sfx-tv-cam2", startSec: 8.3, durationSec: 0.36, volume: 0.3, file: "assets/audio/click-soft.mp3" },
+  { id: "sfx-tv-cam3", startSec: 11.9, durationSec: 0.36, volume: 0.3, file: "assets/audio/click-soft.mp3" },
   { id: "sfx-intro-hand", startSec: 16.05, durationSec: 0.57, volume: 0.45, file: "assets/audio/whoosh.mp3" },
   { id: "sfx-title-in", startSec: 16.5, durationSec: 1.32, volume: 0.45, file: "assets/audio/ping.mp3" },
   { id: "sfx-title-out", startSec: 18.6, durationSec: 0.57, volume: 0.4, file: "assets/audio/whoosh-short.mp3" },
@@ -284,6 +286,7 @@ const PART2_SFX_BASE: SfxCue[] = [
 const PART4_SFX_BASE: SfxCue[] = [
   { id: "p4-sfx-in", startSec: 0.0, durationSec: 0.57, volume: 0.4, file: "assets/audio/whoosh-short.mp3" },
   { id: "p4-sfx-topic", startSec: 0.25, durationSec: 0.72, volume: 0.42, file: "assets/audio/pop.mp3" },
+  { id: "p4-sfx-xedien", startSec: 4.8, durationSec: 0.57, volume: 0.34, file: "assets/audio/whoosh-short.mp3" },
   { id: "p4-sfx-stat", startSec: 13.35, durationSec: 1.32, volume: 0.46, file: "assets/audio/ping.mp3" },
   { id: "p4-sfx-lithium", startSec: 20.85, durationSec: 0.36, volume: 0.45, file: "assets/audio/click-soft.mp3" },
   { id: "p4-sfx-battery", startSec: 21.69, durationSec: 0.36, volume: 0.45, file: "assets/audio/click-soft.mp3" },

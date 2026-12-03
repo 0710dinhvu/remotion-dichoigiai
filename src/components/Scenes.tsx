@@ -136,6 +136,16 @@ export const IntroScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  // Simple TV News lower-third banner active during spoken intro (0.00s -> 16.35s)
+  const bannerOpacity =
+    frame < secToFrames(16.35) ? fadeEnvelope(frame, secToFrames(16.35), 8, 8) : 0;
+  const bannerSlideIn = spring({
+    frame,
+    fps,
+    config: { damping: 16, stiffness: 170 },
+  });
+  const bannerTranslateY = interpolate(bannerSlideIn, [0, 1], [36, 0]);
+
   // 4 product chips in intro_1 (4.18s, 4.98s, 6.32s, 7.06s)
   const chipsLocal = frame - secToFrames(4.0);
   const chipsDur = secToFrames(4.2);
@@ -188,6 +198,140 @@ export const IntroScene: React.FC = () => {
           style={{ width: 1080, height: 1920, objectFit: "cover" }}
         />
       </Sequence>
+
+      {/* Simple TV News Lower-Third Banner (0.00s -> 16.35s, sits cleanly BELOW CaptionOverlay y:1520..1700) */}
+      {bannerOpacity > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 1710,
+            height: 178,
+            opacity: bannerOpacity,
+            transform: `translateY(${bannerTranslateY}px)`,
+            pointerEvents: "none",
+            filter: "drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35))",
+          }}
+        >
+          {/* Background SVG: white plate, slanted crimson gradient ribbon, bottom cobalt stripe */}
+          <svg
+            viewBox="0 0 1080 178"
+            width={1080}
+            height={178}
+            style={{ position: "absolute", inset: 0, display: "block" }}
+          >
+            <defs>
+              <linearGradient id="introNewsRedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#B81212" />
+                <stop offset="55%" stopColor="#8A0707" />
+                <stop offset="100%" stopColor="#260202" />
+              </linearGradient>
+              <filter id="introRibbonShadow" x="-5%" y="-10%" width="110%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#000000" floodOpacity="0.32" />
+              </filter>
+            </defs>
+
+            {/* White backing panel */}
+            <rect x="0" y="0" width="1080" height="164" fill="#FFFFFF" />
+
+            {/* Subtle top hairline on white panel */}
+            <rect x="0" y="0" width="220" height="2" fill="rgba(22, 68, 158, 0.14)" />
+
+            {/* Red slanted gradient ribbon */}
+            <path
+              d="M 214 0 L 1080 0 L 1080 94 L 274 94 Q 254 94 244 76 Z"
+              fill="url(#introNewsRedGrad)"
+              filter="url(#introRibbonShadow)"
+            />
+
+            {/* Crisp light bevel along slanted left & bottom edge of red ribbon */}
+            <path
+              d="M 214 0 L 244 76 Q 254 94 274 94 L 1080 94"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.78)"
+              strokeWidth="2.5"
+            />
+
+            {/* Bottom royal-blue accent bar */}
+            <rect x="0" y="164" width="1080" height="14" fill="#16449E" />
+          </svg>
+
+          {/* Left Logo on White Background */}
+          <div
+            style={{
+              position: "absolute",
+              left: 16,
+              top: 6,
+              width: 194,
+              height: 152,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Img
+              src={staticFile("assets/images/logo_ou_green.png")}
+              style={{ width: 174, height: 136, objectFit: "contain" }}
+            />
+          </div>
+
+          {/* Red Ribbon Title */}
+          <div
+            style={{
+              position: "absolute",
+              left: 288,
+              right: 32,
+              top: 0,
+              height: 94,
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <span
+              style={{
+                fontSize: 52,
+                fontWeight: 900,
+                color: "#FFFFFF",
+                letterSpacing: "0.02em",
+                textTransform: "uppercase",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                textShadow: "0 2px 6px rgba(0, 0, 0, 0.45)",
+              }}
+            >
+              THỜI SỰ XANH
+            </span>
+          </div>
+
+          {/* White Strip Subtitle */}
+          <div
+            style={{
+              position: "absolute",
+              left: 288,
+              right: 32,
+              top: 94,
+              height: 70,
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <span
+              style={{
+                fontSize: 36,
+                fontWeight: 800,
+                color: "#0B2C75",
+                letterSpacing: "0.015em",
+                textTransform: "uppercase",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+              }}
+            >
+              SỐNG XANH HAY CHỈ LÀ MÀU XANH?
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* 4 eco-product cutouts: bigger & max 1 item per hand at a time */}
       {chipsOpacity > 0 && (
@@ -2055,8 +2199,8 @@ export const Part4Scene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0D1D17", fontFamily: FONT_FAMILY }}>
-      {/* Shot 1 (0.00s -> 6.00s): Xe điện đi tới */}
-      <Sequence from={0} durationInFrames={secToFrames(6.0)}>
+      {/* Shot 1 (0.00s -> 4.80s): Xe điện đi tới (cắt trước lúc xa mờ ở 2:32) */}
+      <Sequence from={0} durationInFrames={secToFrames(4.8)}>
         <OffthreadVideo
           muted
           src={staticFile("assets/video/p4_long_1_front.mp4")}
@@ -2064,32 +2208,48 @@ export const Part4Scene: React.FC = () => {
         />
       </Sequence>
 
-      {/* Shot 2 (6.00s -> 14.50s): Xe điện lướt qua (UNEP -30% CO2, cắt trước xe khác) */}
-      <Sequence from={secToFrames(6.0)} durationInFrames={secToFrames(8.5)}>
+      {/* Shot 2 (4.80s -> 15.90s): Ngoại thất & động cơ điện xe dien.mp4 (UNEP -30% CO2) */}
+      <Sequence from={secToFrames(4.8)} durationInFrames={secToFrames(11.1)}>
         <OffthreadVideo
           muted
-          src={staticFile("assets/video/p4_long_2_ride_clean.mp4")}
+          src={staticFile("assets/video/p4_xedien_ext.mp4")}
           style={{ width: 1080, height: 1920, objectFit: "cover" }}
         />
       </Sequence>
 
-      {/* Shot 3 (14.50s -> 26.30s): Toàn cảnh xe điện tua chậm nhẹ */}
-      <Sequence from={secToFrames(14.5)} durationInFrames={secToFrames(11.8)}>
+      {/* Shot 3 (15.90s -> 26.30s): Đồng hồ, cốp pin lithium & động cơ sau (Sản xuất & Pin) */}
+      <Sequence from={secToFrames(15.9)} durationInFrames={secToFrames(10.4)}>
         <OffthreadVideo
           muted
-          src={staticFile("assets/video/p4_long_3_body_slow.mp4")}
+          src={staticFile("assets/video/p4_xedien_prod.mp4")}
           style={{ width: 1080, height: 1920, objectFit: "cover" }}
         />
       </Sequence>
 
-      {/* Shot 4 (26.30s -> 32.30s): Cận cảnh đồng hồ & thân xe (cắt trước biển số, tua chậm 2x mượt) */}
-      <Sequence from={secToFrames(26.3)} durationInFrames={secToFrames(6.0)}>
-        <OffthreadVideo
-          muted
-          src={staticFile("assets/video/p4_long_4_cu_clean.mp4")}
-          style={{ width: 1080, height: 1920, objectFit: "cover" }}
-        />
-      </Sequence>
+      {/* Shot 4 (26.30s -> 32.30s): Khai thác khoáng sản / nhiên liệu hóa thạch (khaithac.mp4 - 3 cú máy nối mượt) */}
+      {[
+        { from: 26.3, dur: 2.1, start: 14.45 },
+        { from: 28.4, dur: 1.8, start: 17.35 },
+        { from: 30.2, dur: 2.1, start: 21.55 },
+      ].map((seg) => (
+        <Sequence
+          key={`p4-khaithac-${seg.from}`}
+          from={secToFrames(seg.from)}
+          durationInFrames={secToFrames(seg.dur)}
+        >
+          <OffthreadVideo
+            muted
+            startFrom={secToFrames(seg.start)}
+            src={staticFile("assets/video/khaithac.mp4")}
+            style={{
+              width: 1080,
+              height: 1920,
+              objectFit: "cover",
+              filter: "contrast(1.06) saturate(1.08)",
+            }}
+          />
+        </Sequence>
+      ))}
 
       {/* Shot 5 (32.30s -> 37.30s): Ga Ba Son — Metro tới & mở cửa */}
       <Sequence from={secToFrames(32.3)} durationInFrames={secToFrames(5.0)}>
